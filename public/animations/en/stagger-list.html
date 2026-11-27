@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ff5a11">
+  <title>Stagger List | JuJuBit Shopify</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/layout.css">
+  <link rel="stylesheet" href="../assets/animations.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+<main class="site detail">
+  <a class="pill" href="../index.html"><span aria-hidden="true">←</span> Animations</a>
+  <h1>Stagger List</h1>
+  <div class="detail-grid">
+    <section aria-label="Animation preview">
+      <div class="anim-stage" data-anim="stagger-list" data-density="detail"><ul class="stagger"><li class="anim-el">First</li><li class="anim-el">Second</li><li class="anim-el">Third</li></ul></div>
+      <div class="anim-controls" role="group" aria-label="Playback">
+      <button class="pill" type="button" data-play>Play</button>
+      <button class="pill" type="button" data-pause>Pause</button>
+      <button class="pill" type="button" data-replay>Replay</button>
+    </div>
+    </section>
+    <section class="code-card" aria-label="Animation code">
+    <div class="code-toolbar">
+      <div class="code-tabs" role="tablist" aria-label="Code language">
+        <button class="pill" type="button" role="tab" id="tab-CSS" aria-controls="code-CSS" aria-selected="true" tabindex="0">CSS</button>
+        <button class="pill" type="button" role="tab" id="tab-HTML" aria-controls="code-HTML" aria-selected="false" tabindex="-1">HTML</button>
+      </div>
+      <button class="pill copy-btn" type="button" aria-live="polite">Copy CSS</button>
+    </div>
+    <pre class="code-panel" role="tabpanel" id="code-CSS" aria-labelledby="tab-CSS" tabindex="0"><code>.anim-stage, .anim-stage *, .anim-stage *::before, .anim-stage *::after { box-sizing: border-box; }
+
+.anim-stage {--anim-accent: var(--accent, #ff5a11); display: grid; grid-template-columns: minmax(0,1fr); place-items: center; width: 100%; min-height: 210px; padding: 30px min(30px, 6%); border-radius: 16px; background: radial-gradient(130% 120% at 50% 0%,color-mix(in srgb,var(--anim-accent) 9%,transparent),transparent 62%),var(--surface-2, #f3f4f8); overflow: hidden; position: relative; box-sizing: border-box;}
+
+.anim-el {animation-iteration-count: infinite; animation-fill-mode: both;}
+
+.stagger {list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; width: min(220px,100%);}
+
+.stagger .anim-el {animation-name: fadeUp; animation-duration: var(--anim-duration, 2.6s); animation-timing-function: var(--anim-easing, cubic-bezier(.16, 1, .3, 1)); padding: 14px 18px; border-radius: 10px; background: var(--surface, #fff); border: 1px solid var(--border, #e6e7ec); font: 600 14px/1 Plus Jakarta Sans,system-ui,sans-serif; color: var(--ink, #1a1c22);}
+
+.stagger .anim-el:nth-child(2) {animation-delay: .14s;}
+
+.stagger .anim-el:nth-child(3) {animation-delay: .28s;}
+
+@keyframes fadeUp { 
+  0% {opacity: 0; transform: translateY(26px);} 
+  30%,to {opacity: 1; transform: translateY(0);} 
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-stage :where(*, *::before, *::after) { animation: none !important; transition: none !important; }
+}</code></pre>
+    <pre class="code-panel" role="tabpanel" id="code-HTML" aria-labelledby="tab-HTML" tabindex="0" hidden><code>&lt;div class=&quot;anim-stage&quot;&gt;
+&lt;ul class=&quot;stagger&quot;&gt;
+&lt;li class=&quot;anim-el&quot;&gt;First&lt;/li&gt;
+&lt;li class=&quot;anim-el&quot;&gt;Second&lt;/li&gt;
+&lt;li class=&quot;anim-el&quot;&gt;Third&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+  </section>
+  </div>
+</main>
+</body>
+</html>

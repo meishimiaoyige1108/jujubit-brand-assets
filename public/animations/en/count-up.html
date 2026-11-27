@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ff5a11">
+  <title>Count Up | JuJuBit Shopify</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/layout.css">
+  <link rel="stylesheet" href="../assets/animations.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+<main class="site detail">
+  <a class="pill" href="../index.html"><span aria-hidden="true">←</span> Animations</a>
+  <h1>Count Up</h1>
+  <div class="detail-grid">
+    <section aria-label="Animation preview">
+      <div class="anim-stage" data-anim="count-up" data-density="detail"><div class="countup"><span class="countup-win"><span class="countup-col anim-el"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="countup-suffix">%</span></div></div>
+      <div class="anim-controls" role="group" aria-label="Playback">
+      <button class="pill" type="button" data-play>Play</button>
+      <button class="pill" type="button" data-pause>Pause</button>
+      <button class="pill" type="button" data-replay>Replay</button>
+    </div>
+    </section>
+    <section class="code-card" aria-label="Animation code">
+    <div class="code-toolbar">
+      <div class="code-tabs" role="tablist" aria-label="Code language">
+        <button class="pill" type="button" role="tab" id="tab-CSS" aria-controls="code-CSS" aria-selected="true" tabindex="0">CSS</button>
+        <button class="pill" type="button" role="tab" id="tab-HTML" aria-controls="code-HTML" aria-selected="false" tabindex="-1">HTML</button>
+      </div>
+      <button class="pill copy-btn" type="button" aria-live="polite">Copy CSS</button>
+    </div>
+    <pre class="code-panel" role="tabpanel" id="code-CSS" aria-labelledby="tab-CSS" tabindex="0"><code>.anim-stage, .anim-stage *, .anim-stage *::before, .anim-stage *::after { box-sizing: border-box; }
+
+.anim-stage {--anim-accent: var(--accent, #ff5a11); display: grid; grid-template-columns: minmax(0,1fr); place-items: center; width: 100%; min-height: 210px; padding: 30px min(30px, 6%); border-radius: 16px; background: radial-gradient(130% 120% at 50% 0%,color-mix(in srgb,var(--anim-accent) 9%,transparent),transparent 62%),var(--surface-2, #f3f4f8); overflow: hidden; position: relative; box-sizing: border-box;}
+
+.anim-el {animation-iteration-count: infinite; animation-fill-mode: both;}
+
+.countup {display: inline-flex; align-items: baseline; gap: 2px; font: 700 46px/1.2 ui-monospace,SF Mono,Menlo,monospace; color: var(--ink, #1a1c22); animation-name: none;}
+
+.countup-win {display: inline-block; height: 1.2em; overflow: hidden;}
+
+.countup-col {display: inline-block; animation-name: countRoll; animation-duration: var(--anim-duration, 2.8s); animation-timing-function: steps(9,end);}
+
+.countup-col span {display: block; height: 1.2em; line-height: 1.2;}
+
+.countup-suffix {font-size: .55em; color: #8a8c98;}
+
+@keyframes countRoll { 
+  to {transform: translateY(-90%);} 
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-stage :where(*, *::before, *::after) { animation: none !important; transition: none !important; }
+  .anim-stage .countup-col { transform: translateY(-90%); }
+}</code></pre>
+    <pre class="code-panel" role="tabpanel" id="code-HTML" aria-labelledby="tab-HTML" tabindex="0" hidden><code>&lt;div class=&quot;anim-stage&quot;&gt;
+&lt;div class=&quot;countup&quot;&gt;
+&lt;span class=&quot;countup-win&quot;&gt;
+&lt;span class=&quot;countup-col anim-el&quot;&gt;
+&lt;span&gt;0&lt;/span&gt;
+&lt;span&gt;1&lt;/span&gt;
+&lt;span&gt;2&lt;/span&gt;
+&lt;span&gt;3&lt;/span&gt;
+&lt;span&gt;4&lt;/span&gt;
+&lt;span&gt;5&lt;/span&gt;
+&lt;span&gt;6&lt;/span&gt;
+&lt;span&gt;7&lt;/span&gt;
+&lt;span&gt;8&lt;/span&gt;
+&lt;span&gt;9&lt;/span&gt;
+&lt;/span&gt;
+&lt;/span&gt;
+&lt;span class=&quot;countup-suffix&quot;&gt;%&lt;/span&gt;
+&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </section>
+  </div>
+</main>
+</body>
+</html>

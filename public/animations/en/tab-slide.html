@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ff5a11">
+  <title>Tab Underline Slide | JuJuBit Shopify</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/layout.css">
+  <link rel="stylesheet" href="../assets/animations.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+<main class="site detail">
+  <a class="pill" href="../index.html"><span aria-hidden="true">←</span> Animations</a>
+  <h1>Tab Underline Slide</h1>
+  <div class="detail-grid">
+    <section aria-label="Animation preview">
+      <div class="anim-stage" data-anim="tab-slide" data-density="detail"><div class="tabslide"><button class="tabslide-tab is-on" type="button" aria-pressed="true">Day</button><button class="tabslide-tab" type="button" aria-pressed="false">Week</button><button class="tabslide-tab" type="button" aria-pressed="false">Month</button><span class="tabslide-ind" aria-hidden="true"></span></div></div>
+      
+    </section>
+    <section class="code-card" aria-label="Animation code">
+    <div class="code-toolbar">
+      <div class="code-tabs" role="tablist" aria-label="Code language">
+        <button class="pill" type="button" role="tab" id="tab-CSS" aria-controls="code-CSS" aria-selected="true" tabindex="0">CSS</button>
+        <button class="pill" type="button" role="tab" id="tab-HTML" aria-controls="code-HTML" aria-selected="false" tabindex="-1">HTML</button>
+        <button class="pill" type="button" role="tab" id="tab-JS" aria-controls="code-JS" aria-selected="false" tabindex="-1">JS</button>
+      </div>
+      <button class="pill copy-btn" type="button" aria-live="polite">Copy CSS</button>
+    </div>
+    <pre class="code-panel" role="tabpanel" id="code-CSS" aria-labelledby="tab-CSS" tabindex="0"><code>.anim-stage, .anim-stage *, .anim-stage *::before, .anim-stage *::after { box-sizing: border-box; }
+
+.anim-stage {--anim-accent: var(--accent, #ff5a11); display: grid; grid-template-columns: minmax(0,1fr); place-items: center; width: 100%; min-height: 210px; padding: 30px min(30px, 6%); border-radius: 16px; background: radial-gradient(130% 120% at 50% 0%,color-mix(in srgb,var(--anim-accent) 9%,transparent),transparent 62%),var(--surface-2, #f3f4f8); overflow: hidden; position: relative; box-sizing: border-box;}
+
+.tabslide {display: flex; width: min(244px,100%); position: relative; background: var(--surface, #fff); border: 1px solid var(--line, #e3e3e3); border-radius: 9999px; padding: 4px;}
+
+.tabslide-tab {flex: 1; min-width: 0; padding: 9px 0; border: 0; background: none; border-radius: 9999px; font: 600 13.5px/1 Plus Jakarta Sans,system-ui,sans-serif; color: #8a8c98; cursor: pointer; position: relative; z-index: 1; transition: color var(--anim-duration, .3s) ease;}
+
+.tabslide-ind {position: absolute; top: 4px; left: 4px; width: calc((100% - 8px) / 3); transform: translateX(calc(var(--selected-tab, 0)*100%)); height: calc(100% - 8px); border-radius: 9999px; background: color-mix(in srgb,var(--anim-accent) 13%,transparent); box-shadow: inset 0 0 0 1.5px var(--anim-accent); transition: transform var(--anim-duration, .3s) var(--anim-easing, cubic-bezier(.4, 0, .2, 1));}
+
+.tabslide-tab:nth-child(1):hover~.tabslide-ind {transform: translateX(0);}
+
+.tabslide-tab:nth-child(2):hover~.tabslide-ind {transform: translateX(100%);}
+
+.tabslide-tab:nth-child(3):hover~.tabslide-ind {transform: translateX(200%);}
+
+.tabslide-tab:hover {color: var(--ink, #1a1c22);}
+
+.tabslide-tab.is-on {color: var(--anim-accent);}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-stage :where(*, *::before, *::after) { animation: none !important; transition: none !important; }
+}</code></pre>
+    <pre class="code-panel" role="tabpanel" id="code-HTML" aria-labelledby="tab-HTML" tabindex="0" hidden><code>&lt;div class=&quot;anim-stage&quot;&gt;
+&lt;div class=&quot;tabslide&quot;&gt;
+&lt;button class=&quot;tabslide-tab is-on&quot; type=&quot;button&quot; aria-pressed=&quot;true&quot;&gt;Day&lt;/button&gt;
+&lt;button class=&quot;tabslide-tab&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;Week&lt;/button&gt;
+&lt;button class=&quot;tabslide-tab&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;Month&lt;/button&gt;
+&lt;span class=&quot;tabslide-ind&quot; aria-hidden=&quot;true&quot;&gt;
+&lt;/span&gt;
+&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    <pre class="code-panel" role="tabpanel" id="code-JS" aria-labelledby="tab-JS" tabindex="0" hidden><code>const tabs = document.querySelectorAll('.tabslide-tab');
+
+tabs.forEach((tab, index) =&gt; {
+  tab.addEventListener('click', () =&gt; {
+    tabs.forEach(item =&gt; {
+      item.classList.toggle('is-on', item === tab);
+      item.setAttribute('aria-pressed', String(item === tab));
+    });
+    tab.parentElement.style.setProperty('--selected-tab', index);
+  });
+});</code></pre>
+  </section>
+  </div>
+</main>
+</body>
+</html>

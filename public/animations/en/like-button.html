@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ff5a11">
+  <title>Like Burst | JuJuBit Shopify</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/layout.css">
+  <link rel="stylesheet" href="../assets/animations.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+<main class="site detail">
+  <a class="pill" href="../index.html"><span aria-hidden="true">←</span> Animations</a>
+  <h1>Like Burst</h1>
+  <div class="detail-grid">
+    <section aria-label="Animation preview">
+      <div class="anim-stage" data-anim="like-button" data-density="detail"><label class="likebtn"><input class="likebtn-input" type="checkbox" aria-label="Like"><svg class="likebtn-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-10-9.3C.6 8 2.6 4.5 6.2 4.5c2.2 0 3.9 1.2 5.8 3.3 1.9-2.1 3.6-3.3 5.8-3.3 3.6 0 5.6 3.5 4.2 7.2C19.5 16.3 12 21 12 21z"></path></svg><span class="likebtn-burst"></span></label></div>
+      
+    </section>
+    <section class="code-card" aria-label="Animation code">
+    <div class="code-toolbar">
+      <div class="code-tabs" role="tablist" aria-label="Code language">
+        <button class="pill" type="button" role="tab" id="tab-CSS" aria-controls="code-CSS" aria-selected="true" tabindex="0">CSS</button>
+        <button class="pill" type="button" role="tab" id="tab-HTML" aria-controls="code-HTML" aria-selected="false" tabindex="-1">HTML</button>
+      </div>
+      <button class="pill copy-btn" type="button" aria-live="polite">Copy CSS</button>
+    </div>
+    <pre class="code-panel" role="tabpanel" id="code-CSS" aria-labelledby="tab-CSS" tabindex="0"><code>.anim-stage, .anim-stage *, .anim-stage *::before, .anim-stage *::after { box-sizing: border-box; }
+
+.anim-stage {--anim-accent: var(--accent, #ff5a11); display: grid; grid-template-columns: minmax(0,1fr); place-items: center; width: 100%; min-height: 210px; padding: 30px min(30px, 6%); border-radius: 16px; background: radial-gradient(130% 120% at 50% 0%,color-mix(in srgb,var(--anim-accent) 9%,transparent),transparent 62%),var(--surface-2, #f3f4f8); overflow: hidden; position: relative; box-sizing: border-box;}
+
+.likebtn {position: relative; display: inline-flex; cursor: pointer; user-select: none;}
+
+.likebtn-input {position: absolute; opacity: 0; pointer-events: none;}
+
+.likebtn-heart {width: 44px; height: 44px; fill: none; stroke: #a7a9b3; stroke-width: 1.8; transition: fill .2s ease,stroke .2s ease,transform .2s ease;}
+
+.likebtn:hover .likebtn-heart {stroke: var(--anim-accent); transform: scale(1.08);}
+
+.likebtn-input:checked+.likebtn-heart {fill: var(--anim-accent); stroke: var(--anim-accent); animation: likePop var(--anim-duration, .45s) var(--anim-easing, cubic-bezier(.34, 1.56, .64, 1));}
+
+.likebtn-burst {position: absolute; inset: 0; pointer-events: none;}
+
+.likebtn-burst:before,.likebtn-burst:after {content: &quot;&quot;; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 999px; background: var(--anim-accent); opacity: 0;}
+
+.likebtn-input:checked~.likebtn-burst:before {animation: likeBurstX var(--anim-duration, .45s) ease-out; box-shadow: 0 -16px 0 -1px var(--anim-accent),0 16px 0 -1px var(--anim-accent),-22px 0 0 -1px #ffb28f,22px 0 0 -1px #ffb28f;}
+
+.likebtn-input:checked~.likebtn-burst:after {animation: likeBurstY var(--anim-duration, .45s) ease-out; box-shadow: -15px -11px 0 -2px #ffb28f,15px -11px 0 -2px var(--anim-accent),-15px 11px 0 -2px var(--anim-accent),15px 11px 0 -2px #ffb28f;}
+
+.likebtn:focus-within,.tswitch:focus-within {outline: 2px solid var(--anim-accent); outline-offset: 6px;}
+
+@keyframes likePop { 
+  0% {transform: scale(.7);} 
+  55% {transform: scale(1.35);} 
+  to {transform: scale(1);} 
+}
+
+@keyframes likeBurstX { 
+  0% {opacity: 1; transform: translate(0) scale(.3);} 
+  70% {opacity: .9;} 
+  to {opacity: 0; transform: translate(0) scale(1.5);} 
+}
+
+@keyframes likeBurstY { 
+  0% {opacity: 1; transform: rotate(45deg) scale(.3);} 
+  70% {opacity: .9;} 
+  to {opacity: 0; transform: rotate(45deg) scale(1.5);} 
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-stage :where(*, *::before, *::after) { animation: none !important; transition: none !important; }
+}</code></pre>
+    <pre class="code-panel" role="tabpanel" id="code-HTML" aria-labelledby="tab-HTML" tabindex="0" hidden><code>&lt;div class=&quot;anim-stage&quot;&gt;
+&lt;label class=&quot;likebtn&quot;&gt;
+&lt;input class=&quot;likebtn-input&quot; type=&quot;checkbox&quot; aria-label=&quot;Like&quot;&gt;
+&lt;svg class=&quot;likebtn-heart&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;
+&lt;path d=&quot;M12 21s-7.5-4.7-10-9.3C.6 8 2.6 4.5 6.2 4.5c2.2 0 3.9 1.2 5.8 3.3 1.9-2.1 3.6-3.3 5.8-3.3 3.6 0 5.6 3.5 4.2 7.2C19.5 16.3 12 21 12 21z&quot;&gt;
+&lt;/path&gt;
+&lt;/svg&gt;
+&lt;span class=&quot;likebtn-burst&quot;&gt;
+&lt;/span&gt;
+&lt;/label&gt;
+&lt;/div&gt;</code></pre>
+  </section>
+  </div>
+</main>
+</body>
+</html>

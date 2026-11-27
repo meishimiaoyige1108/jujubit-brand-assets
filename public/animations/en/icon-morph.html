@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ff5a11">
+  <title>Icon Morph | JuJuBit Shopify</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/layout.css">
+  <link rel="stylesheet" href="../assets/animations.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+<main class="site detail">
+  <a class="pill" href="../index.html"><span aria-hidden="true">←</span> Animations</a>
+  <h1>Icon Morph</h1>
+  <div class="detail-grid">
+    <section aria-label="Animation preview">
+      <div class="anim-stage" data-anim="icon-morph" data-density="detail"><div class="morph"><svg class="morph-a anim-el" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg><svg class="morph-b anim-el" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-12"></path></svg></div></div>
+      <div class="anim-controls" role="group" aria-label="Playback">
+      <button class="pill" type="button" data-play>Play</button>
+      <button class="pill" type="button" data-pause>Pause</button>
+      <button class="pill" type="button" data-replay>Replay</button>
+    </div>
+    </section>
+    <section class="code-card" aria-label="Animation code">
+    <div class="code-toolbar">
+      <div class="code-tabs" role="tablist" aria-label="Code language">
+        <button class="pill" type="button" role="tab" id="tab-CSS" aria-controls="code-CSS" aria-selected="true" tabindex="0">CSS</button>
+        <button class="pill" type="button" role="tab" id="tab-HTML" aria-controls="code-HTML" aria-selected="false" tabindex="-1">HTML</button>
+      </div>
+      <button class="pill copy-btn" type="button" aria-live="polite">Copy CSS</button>
+    </div>
+    <pre class="code-panel" role="tabpanel" id="code-CSS" aria-labelledby="tab-CSS" tabindex="0"><code>.anim-stage, .anim-stage *, .anim-stage *::before, .anim-stage *::after { box-sizing: border-box; }
+
+.anim-stage {--anim-accent: var(--accent, #ff5a11); display: grid; grid-template-columns: minmax(0,1fr); place-items: center; width: 100%; min-height: 210px; padding: 30px min(30px, 6%); border-radius: 16px; background: radial-gradient(130% 120% at 50% 0%,color-mix(in srgb,var(--anim-accent) 9%,transparent),transparent 62%),var(--surface-2, #f3f4f8); overflow: hidden; position: relative; box-sizing: border-box;}
+
+.anim-el {animation-iteration-count: infinite; animation-fill-mode: both;}
+
+.morph {position: relative; width: 72px; height: 72px;}
+
+.morph svg {position: absolute; inset: 0; width: 72px; height: 72px;}
+
+.morph .morph-a {animation-name: morphA; animation-duration: var(--anim-duration, 2s); animation-timing-function: var(--anim-easing, ease-in-out); stroke: var(--anim-accent);}
+
+.morph .morph-b {animation-name: morphB; animation-duration: var(--anim-duration, 2s); animation-timing-function: var(--anim-easing, ease-in-out); stroke: var(--anim-accent);}
+
+@keyframes morphA { 
+  0%,45% {opacity: 1; transform: rotate(0) scale(1);} 
+  55%,to {opacity: 0; transform: rotate(90deg) scale(.6);} 
+}
+
+@keyframes morphB { 
+  0%,45% {opacity: 0; transform: rotate(-90deg) scale(.6);} 
+  55%,to {opacity: 1; transform: rotate(0) scale(1);} 
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-stage :where(*, *::before, *::after) { animation: none !important; transition: none !important; }
+  .anim-stage .morph-a,.anim-stage .ripple-dot { opacity: 0; }
+}</code></pre>
+    <pre class="code-panel" role="tabpanel" id="code-HTML" aria-labelledby="tab-HTML" tabindex="0" hidden><code>&lt;div class=&quot;anim-stage&quot;&gt;
+&lt;div class=&quot;morph&quot;&gt;
+&lt;svg class=&quot;morph-a anim-el&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot;&gt;
+&lt;path d=&quot;M12 5v14M5 12h14&quot;&gt;
+&lt;/path&gt;
+&lt;/svg&gt;
+&lt;svg class=&quot;morph-b anim-el&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;
+&lt;path d=&quot;M4 12.5l5 5 11-12&quot;&gt;
+&lt;/path&gt;
+&lt;/svg&gt;
+&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </section>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ff5a11">
+  <title>Input Focus Float | JuJuBit Shopify</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/layout.css">
+  <link rel="stylesheet" href="../assets/animations.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+<main class="site detail">
+  <a class="pill" href="../index.html"><span aria-hidden="true">←</span> Animations</a>
+  <h1>Input Focus Float</h1>
+  <div class="detail-grid">
+    <section aria-label="Animation preview">
+      <div class="anim-stage" data-anim="input-focus" data-density="detail"><label class="floatfield"><input class="floatfield-input" type="email" placeholder=" "><span class="floatfield-label">Email</span></label></div>
+      
+    </section>
+    <section class="code-card" aria-label="Animation code">
+    <div class="code-toolbar">
+      <div class="code-tabs" role="tablist" aria-label="Code language">
+        <button class="pill" type="button" role="tab" id="tab-CSS" aria-controls="code-CSS" aria-selected="true" tabindex="0">CSS</button>
+        <button class="pill" type="button" role="tab" id="tab-HTML" aria-controls="code-HTML" aria-selected="false" tabindex="-1">HTML</button>
+      </div>
+      <button class="pill copy-btn" type="button" aria-live="polite">Copy CSS</button>
+    </div>
+    <pre class="code-panel" role="tabpanel" id="code-CSS" aria-labelledby="tab-CSS" tabindex="0"><code>.anim-stage, .anim-stage *, .anim-stage *::before, .anim-stage *::after { box-sizing: border-box; }
+
+.anim-stage {--anim-accent: var(--accent, #ff5a11); display: grid; grid-template-columns: minmax(0,1fr); place-items: center; width: 100%; min-height: 210px; padding: 30px min(30px, 6%); border-radius: 16px; background: radial-gradient(130% 120% at 50% 0%,color-mix(in srgb,var(--anim-accent) 9%,transparent),transparent 62%),var(--surface-2, #f3f4f8); overflow: hidden; position: relative; box-sizing: border-box;}
+
+.floatfield {position: relative; display: block; width: min(250px,100%);}
+
+.floatfield-input {width: 100%; height: 54px; padding: 20px 14px 6px; border: 1.5px solid #c9cbd4; border-radius: 11px; background: var(--surface, #fff); font: 500 15px/1 Plus Jakarta Sans,system-ui,sans-serif; color: var(--ink, #1a1c22); outline: none; box-sizing: border-box; transition: border-color var(--anim-duration, .22s) ease,box-shadow var(--anim-duration, .22s) ease;}
+
+.floatfield-label {position: absolute; left: 15px; top: 17px; font: 500 15px/1 Plus Jakarta Sans,system-ui,sans-serif; color: #8a8c98; pointer-events: none; transition: transform var(--anim-duration, .22s) ease,font-size var(--anim-duration, .22s) ease,color var(--anim-duration, .22s) ease; transform-origin: left top;}
+
+.floatfield-input:focus {border-color: var(--anim-accent); box-shadow: 0 0 0 4px color-mix(in srgb,var(--anim-accent) 16%,transparent);}
+
+.floatfield-input:focus+.floatfield-label,.floatfield-input:not(:placeholder-shown)+.floatfield-label {transform: translateY(-11px) scale(.72); color: var(--anim-accent);}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-stage :where(*, *::before, *::after) { animation: none !important; transition: none !important; }
+}</code></pre>
+    <pre class="code-panel" role="tabpanel" id="code-HTML" aria-labelledby="tab-HTML" tabindex="0" hidden><code>&lt;div class=&quot;anim-stage&quot;&gt;
+&lt;label class=&quot;floatfield&quot;&gt;
+&lt;input class=&quot;floatfield-input&quot; type=&quot;email&quot; placeholder=&quot; &quot;&gt;
+&lt;span class=&quot;floatfield-label&quot;&gt;Email&lt;/span&gt;
+&lt;/label&gt;
+&lt;/div&gt;</code></pre>
+  </section>
+  </div>
+</main>
+</body>
+</html>
