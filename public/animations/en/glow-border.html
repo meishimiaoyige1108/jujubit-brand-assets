@@ -38,9 +38,11 @@
 
 .anim-el {animation-iteration-count: infinite; animation-fill-mode: both;}
 
-.glow {position: relative; padding: 16px 22px; border-radius: 14px; background: var(--surface, #fff); color: var(--ink, #1a1c22); font: 600 14px/1 Plus Jakarta Sans,system-ui,sans-serif; isolation: isolate;}
+.glow {position: relative; padding: 16px 22px; border-radius: 14px; background: var(--surface, #fff); color: var(--ink, #1a1c22); font: 600 14px/1 Plus Jakarta Sans,system-ui,sans-serif; isolation: isolate; overflow: hidden;}
 
-.glow:before {content: &quot;&quot;; position: absolute; inset: -2px; border-radius: inherit; background: conic-gradient(from 0deg,var(--anim-accent),transparent 35%,var(--anim-accent)); z-index: -1; animation-name: spin; animation-duration: var(--anim-duration, 4s); animation-timing-function: var(--anim-easing, linear);}
+.glow:before {content: &quot;&quot;; position: absolute; top: 50%; left: 50%; width: 150%; aspect-ratio: 1; background: conic-gradient(from 0deg,var(--anim-accent),transparent 35%,var(--anim-accent)); z-index: -2; translate: -50% -50%; animation-name: spin; animation-duration: var(--anim-duration, 4s); animation-timing-function: var(--anim-easing, linear); animation-iteration-count: infinite;}
+
+.glow:after {content: &quot;&quot;; position: absolute; inset: 2px; border-radius: 12px; background: color-mix(in srgb,var(--surface, #fff) 45%,transparent); z-index: -1;}
 
 @keyframes spin { 
   to {transform: rotate(360deg);} 

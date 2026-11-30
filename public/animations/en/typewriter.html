@@ -17,7 +17,7 @@
   <h1>Typewriter</h1>
   <div class="detail-grid">
     <section aria-label="Animation preview">
-      <div class="anim-stage" data-anim="typewriter" data-density="detail"><div class="type anim-el">Typing…<span class="caret"></span></div></div>
+      <div class="anim-stage" data-anim="typewriter" data-density="detail"><div class="type"><span class="type-char anim-el" style="--show-at:5%">M</span><span class="type-char anim-el" style="--show-at:10%">a</span><span class="type-char anim-el" style="--show-at:15%">k</span><span class="type-char anim-el" style="--show-at:20%">e</span><span class="type-char anim-el" style="--show-at:25%"> </span><span class="type-char anim-el" style="--show-at:30%">i</span><span class="type-char anim-el" style="--show-at:35%">t</span><span class="type-char anim-el" style="--show-at:40%"> </span><span class="type-char anim-el" style="--show-at:45%">m</span><span class="type-char anim-el" style="--show-at:50%">o</span><span class="type-char anim-el" style="--show-at:55%">v</span><span class="type-char anim-el" style="--show-at:60%">e</span><span class="type-char anim-el" style="--show-at:65%">.</span><span class="caret" aria-hidden="true"></span></div></div>
       <div class="anim-controls" role="group" aria-label="Playback">
       <button class="pill" type="button" data-play>Play</button>
       <button class="pill" type="button" data-pause>Pause</button>
@@ -38,29 +38,28 @@
 
 .anim-el {animation-iteration-count: infinite; animation-fill-mode: both;}
 
-.type {overflow: hidden; white-space: nowrap; font: 600 16px/1.3 IBM Plex Mono,monospace; color: var(--ink, #1a1c22); animation-name: typing; animation-duration: var(--anim-duration, 3.4s); animation-timing-function: var(--anim-easing, steps(12, end));}
+.type {display: flex; align-items: center; width: 14ch; max-width: 100%; white-space: pre; font: 600 16px/1.3 IBM Plex Mono,monospace; color: var(--ink, #1a1c22);}
 
-.type .caret {display: inline-block; width: 2px; height: 1.1em; background: var(--anim-accent); margin-left: 3px; vertical-align: -.15em;}
+.type-char {display: block; flex: none; overflow: hidden; max-width: 1ch; animation-name: revealCharacter; animation-duration: var(--anim-duration, 3.4s); animation-timing-function: linear(0 0% var(--show-at), 1 var(--show-at) 100%);}
 
-.caret {animation: blink 1s steps(1) infinite;}
+.type .caret {flex: none; width: 2px; height: 1.1em; background: var(--anim-accent); margin-left: 3px; animation: blink 1s steps(1) infinite;}
+
+@keyframes revealCharacter {
+  from {max-width: 0;}
+  to {max-width: 1ch;}
+}
 
 @keyframes blink { 
   0%,50% {opacity: 1;} 
   51%,to {opacity: 0;} 
 }
 
-@keyframes typing { 
-  0% {clip-path: inset(0 100% 0 0);} 
-  55%,to {clip-path: inset(0 0 0 0);} 
-}
-
 @media (prefers-reduced-motion: reduce) {
   .anim-stage :where(*, *::before, *::after) { animation: none !important; transition: none !important; }
+  .anim-stage .type .caret { display: none; }
 }</code></pre>
     <pre class="code-panel" role="tabpanel" id="code-HTML" aria-labelledby="tab-HTML" tabindex="0" hidden><code>&lt;div class=&quot;anim-stage&quot;&gt;
-&lt;div class=&quot;type anim-el&quot;&gt;Typing…&lt;span class=&quot;caret&quot;&gt;
-&lt;/span&gt;
-&lt;/div&gt;
+&lt;div class=&quot;type&quot;&gt;&lt;span class=&quot;type-char anim-el&quot; style=&quot;--show-at:5%&quot;&gt;M&lt;/span&gt;&lt;span class=&quot;type-char anim-el&quot; style=&quot;--show-at:10%&quot;&gt;a&lt;/span&gt;&lt;span class=&quot;type-char anim-el&quot; style=&quot;--show-at:15%&quot;&gt;k&lt;/span&gt;&lt;span class=&quot;type-char anim-el&quot; style=&quot;--show-at:20%&quot;&gt;e&lt;/span&gt;&lt;span class=&quot;type-char anim-el&quot; style=&quot;--show-at:25%&quot;&gt; &lt;/span&gt;&lt;span class=&quot;type-char anim-el&quot; style=&quot;--show-at:30%&quot;&gt;i&lt;/span&gt;&lt;span class=&quot;type-char anim-el&quot; style=&quot;--show-at:35%&quot;&gt;t&lt;/span&gt;&lt;span class=&quot;type-char anim-el&quot; style=&quot;--show-at:40%&quot;&gt; &lt;/span&gt;&lt;span class=&quot;type-char anim-el&quot; style=&quot;--show-at:45%&quot;&gt;m&lt;/span&gt;&lt;span class=&quot;type-char anim-el&quot; style=&quot;--show-at:50%&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;type-char anim-el&quot; style=&quot;--show-at:55%&quot;&gt;v&lt;/span&gt;&lt;span class=&quot;type-char anim-el&quot; style=&quot;--show-at:60%&quot;&gt;e&lt;/span&gt;&lt;span class=&quot;type-char anim-el&quot; style=&quot;--show-at:65%&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/div&gt;
 &lt;/div&gt;</code></pre>
   </section>
   </div>
